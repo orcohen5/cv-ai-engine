@@ -1,6 +1,6 @@
 # CV AI Engine
 
-Full-stack demo that **tailors a CV to a job description** and **ranks multiple CVs** against a role, powered by Anthropic Claude.
+Full-stack application that **tailors a CV to a job description** and **ranks multiple CVs** against a role, powered by Anthropic Claude.
 
 **Author:** Or Cohen
 
