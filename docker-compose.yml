@@ -1,0 +1,22 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: "3001"
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      # Vite proxy must use the Compose service name, not localhost
+      VITE_DEV_PROXY_TARGET: http://backend:3001
+    depends_on:
+      - backend
